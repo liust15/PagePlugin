@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+		font-family: 'Segoe UI', Arial, sans-serif;
+	}
+    body {
+      width: 630px;
+      padding: 5px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: all 0.3s ease;
+    }
+    
+    /* 蓝色主题 */
+    body.blue {
+	  background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+    }
+    body.blue .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #e2e8f0;
+    }
+    body.blue .header {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    body.blue .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+    body.blue .selected-count,
+    body.blue #selectedCount {
+      color: #4f46e5;
+    }
+    body.blue .checkbox {
+      accent-color: #4f46e5;
+    }
+    body.blue .filter-section {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    body.blue .preview-section {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    body.blue .preview-section::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+    }
+    body.blue .preview-section::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+    
+    /* 红色主题 */
+    body.red {
+	  background: linear-gradient(135deg, #ffe8e6 0%, #ffd1d1 100%);
+    }
+    body.red .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(220, 20, 60, 0.15);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #ffb3b3;
+    }
+    body.red .header {
+      background: linear-gradient(135deg, #DC143C 0%, #FF2400 100%);
+    }
+    body.red .btn-primary {
+      background: linear-gradient(135deg, #DC143C 0%, #FF2400 100%);
+    }
+    body.red .selected-count,
+    body.red #selectedCount {
+      color: #DC143C;
+    }
+    body.red .checkbox {
+      accent-color: #DC143C;
+    }
+    body.red .filter-section {
+      background: #fff5f5;
+      border: 1px solid #ffcccc;
+    }
+    body.red .preview-section {
+      background: #fff5f5;
+      border: 1px solid #ffcccc;
+    }
+    body.red .preview-section::-webkit-scrollbar-thumb {
+      background: #ff6666;
+    }
+    body.red .preview-section::-webkit-scrollbar-thumb:hover {
+      background: #ff3333;
+    }
+    
+    /* 橙色主题 */
+    body.orange {
+	  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    }
+    body.orange .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(255, 152, 0, 0.15);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #ffcc80;
+    }
+    body.orange .header {
+      background: linear-gradient(135deg, #FF9800 0%, #FF5722 100%);
+    }
+    body.orange .btn-primary {
+      background: linear-gradient(135deg, #FF9800 0%, #FF5722 100%);
+    }
+    body.orange .selected-count,
+    body.orange #selectedCount {
+      color: #FF9800;
+    }
+    body.orange .checkbox {
+      accent-color: #FF9800;
+    }
+    body.orange .filter-section {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+    }
+    body.orange .preview-section {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+    }
+    body.orange .preview-section::-webkit-scrollbar-thumb {
+      background: #ffb74d;
+    }
+    body.orange .preview-section::-webkit-scrollbar-thumb:hover {
+      background: #ff9800;
+    }
+    
+    /* 黄色主题 */
+    body.yellow {
+	  background: linear-gradient(135deg, #fffde7 0%, #fff9c4 100%);
+    }
+    body.yellow .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(255, 193, 7, 0.15);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #ffecb3;
+    }
+    body.yellow .header {
+      background: linear-gradient(135deg, #FFC107 0%, #FFA000 100%);
+    }
+    body.yellow .btn-primary {
+      background: linear-gradient(135deg, #FFC107 0%, #FFA000 100%);
+    }
+    body.yellow .selected-count,
+    body.yellow #selectedCount {
+      color: #FFC107;
+    }
+    body.yellow .checkbox {
+      accent-color: #FFC107;
+    }
+    body.yellow .filter-section {
+      background: #fffde7;
+      border: 1px solid #fff9c4;
+    }
+    body.yellow .preview-section {
+      background: #fffde7;
+      border: 1px solid #fff9c4;
+    }
+    body.yellow .preview-section::-webkit-scrollbar-thumb {
+      background: #ffd54f;
+    }
+    body.yellow .preview-section::-webkit-scrollbar-thumb:hover {
+      background: #ffc107;
+    }
+    
+    /* 绿色主题 */
+    body.green {
+	  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    }
+    body.green .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(76, 175, 80, 0.15);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #a5d6a7;
+    }
+    body.green .header {
+      background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    }
+    body.green .btn-primary {
+      background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    }
+    body.green .selected-count,
+    body.green #selectedCount {
+      color: #4CAF50;
+    }
+    body.green .checkbox {
+      accent-color: #4CAF50;
+    }
+    body.green .filter-section {
+      background: #f1f8e9;
+      border: 1px solid #c5e1a5;
+    }
+    body.green .preview-section {
+      background: #f1f8e9;
+      border: 1px solid #c5e1a5;
+    }
+    body.green .preview-section::-webkit-scrollbar-thumb {
+      background: #81c784;
+    }
+    body.green .preview-section::-webkit-scrollbar-thumb:hover {
+      background: #4caf50;
+    }
+    
+    /* 青色主题 */
+    body.cyan {
+	  background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+    }
+    body.cyan .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 188, 212, 0.15);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #80deea;
+    }
+    body.cyan .header {
+      background: linear-gradient(135deg, #00BCD4 0%, #0097A7 100%);
+    }
+    body.cyan .btn-primary {
+      background: linear-gradient(135deg, #00BCD4 0%, #0097A7 100%);
+    }
+    body.cyan .selected-count,
+    body.cyan #selectedCount {
+      color: #00BCD4;
+    }
+    body.cyan .checkbox {
+      accent-color: #00BCD4;
+    }
+    body.cyan .filter-section {
+      background: #e0f7fa;
+      border: 1px solid #b2ebf2;
+    }
+    body.cyan .preview-section {
+      background: #e0f7fa;
+      border: 1px solid #b2ebf2;
+    }
+    body.cyan .preview-section::-webkit-scrollbar-thumb {
+      background: #4dd0e1;
+    }
+    body.cyan .preview-section::-webkit-scrollbar-thumb:hover {
+      background: #00bcd4;
+    }
+    
+    /* 紫色主题 */
+    body.purple {
+	  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+    }
+    body.purple .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(156, 39, 176, 0.15);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #ce93d8;
+    }
+    body.purple .header {
+      background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+    }
+    body.purple .btn-primary {
+      background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+    }
+    body.purple .selected-count,
+    body.purple #selectedCount {
+      color: #9C27B0;
+    }
+    body.purple .checkbox {
+      accent-color: #9C27B0;
+    }
+    body.purple .filter-section {
+      background: #f3e5f5;
+      border: 1px solid #e1bee7;
+    }
+    body.purple .preview-section {
+      background: #f3e5f5;
+      border: 1px solid #e1bee7;
+    }
+    body.purple .preview-section::-webkit-scrollbar-thumb {
+      background: #ba68c8;
+    }
+    body.purple .preview-section::-webkit-scrollbar-thumb:hover {
+      background: #9c27b0;
+    }
+
+	.container {
+		transition: all 0.3s ease;
+	}
+	.container:hover {
+		box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+	}
+	.header {
+		color: white;
+		padding: 20px;
+		text-align: center;
+		position: relative;
+		overflow: hidden;
+	}
+	.header::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+		animation: shimmer 3s infinite linear;
+	}
+	@keyframes shimmer {
+		0% { transform: translateX(-100%); }
+		100% { transform: translateX(100%); }
+	}
+	.subtitle {
+		font-size: 14px;
+		opacity: 0.9;
+		margin-top: 5px;
+		font-weight: 400;
+	}
+    .page-title {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 3px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+      font-weight: 600;
+      border-left: 4px solid rgba(255, 255, 255, 0.5);
+      display: inline-block;
+    }
+    .filter-section {
+      margin: 3px;
+      padding: 2px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .preview-section {
+      max-height: 300px;
+      overflow-y: auto;
+      margin: 10px;
+      padding: 5px;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+    .preview-section::-webkit-scrollbar {
+      width: 8px;
+    }
+    .preview-section::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    .preview-item {
+      padding: 3px;
+      border-radius: 8px;
+      background: white;
+      break-inside: avoid;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+      border: 1px solid #e2e8f0;
+    }
+    .preview-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .preview-img {
+      max-width: 100%;
+      max-height: 80%;
+      display: block;
+      margin: 8px auto;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s ease;
+    }
+    .preview-img:hover {
+      transform: scale(1.02);
+    }
+    .img-info {
+      font-size: 11px;
+      margin: 8px 0;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+    .checkbox {
+      margin-right: 8px;
+	  width: 20px;
+	  height: 20px;
+      cursor: pointer;
+    }
+    button {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    button:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+	
+	.btn-secondary {
+		background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+	}
+	
+	.btn-iframe {
+		background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+	}
+	
+	.btn-selection-iframe {
+		background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+		grid-column: 1 / -1;
+	}
+    .selected-count {
+      margin: 10px 0;
+      font-weight: 600;
+	  padding: 0px 20px;
+	  text-align: center;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .selected-count::before {
+      content: "✓";
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 15px;
+    }
+    .filter-inputs {
+      display: flex;
+      gap: 15px;
+      margin: 15px 0;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .filter-inputs input {
+      width: 90px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+    .filter-inputs input:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+	label {
+      font-size: 14px;
+      font-weight: 500;
+	}
+    .footer-buttons {
+      padding: 0 20px 20px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    .empty-state::before {
+      content: "🖼️";
+      font-size: 40px;
+      opacity: 0.5;
+    }
+    .link-section {
+      margin: 15px 20px;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .link-section a {
+      text-decoration: none;
+      font-weight: 500;
+      word-break: break-all;
+    }
+    .link-section a:hover {
+      text-decoration: underline;
+    }
+	
+	h2 {
+		color: white;
+	}
+	
+	/* 主题选择器样式 */
+	.theme-selector {
+	  position: absolute;
+	  top: 15px;
+	  right: 15px;
+	  display: flex;
+	  gap: 5px;
+	}
+	
+	.theme-option {
+	  width: 20px;
+	  height: 20px;
+	  border-radius: 50%;
+	  cursor: pointer;
+	  border: 2px solid rgba(255, 255, 255, 0.5);
+	  transition: all 0.2s ease;
+	}
+	
+	.theme-option:hover {
+	  transform: scale(1.2);
+	}
+	
+	.theme-option.active {
+	  border-color: white;
+	  transform: scale(1.2);
+	}
+	
+	.theme-blue {
+	  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+	}
+	
+	.theme-red {
+	  background: linear-gradient(135deg, #DC143C 0%, #FF2400 100%);
+	}
+	
+	.theme-orange {
+	  background: linear-gradient(135deg, #FF9800 0%, #FF5722 100%);
+	}
+	
+	.theme-yellow {
+	  background: linear-gradient(135deg, #FFC107 0%, #FFA000 100%);
+	}
+	
+	.theme-green {
+	  background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+	}
+	
+	.theme-cyan {
+	  background: linear-gradient(135deg, #00BCD4 0%, #0097A7 100%);
+	}
+	
+	.theme-purple {
+	  background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+	}
+  </style>
+</head>
+<body class="blue">
+<div class="container">
+  <div class='header'>
+    <h2>网页图片抓取和长截图</h2>
+    <div id="pageTitle" class="subtitle">正在获取网页标题...</div>
+    
+    <!-- 主题选择器 -->
+    <div class="theme-selector">
+      <div class="theme-option theme-blue active" data-theme="blue"></div>
+      <div class="theme-option theme-red" data-theme="red"></div>
+      <div class="theme-option theme-orange" data-theme="orange"></div>
+      <div class="theme-option theme-yellow" data-theme="yellow"></div>
+      <div class="theme-option theme-green" data-theme="green"></div>
+      <div class="theme-option theme-cyan" data-theme="cyan"></div>
+      <div class="theme-option theme-purple" data-theme="purple"></div>
+    </div>
+  </div>
+  
+  <div class="filter-section">
+    <div class="filter-inputs">
+      <div>
+        <label>最小宽度</label>
+        <input type="number" id="minWidth" placeholder="宽度" value="100">
+      </div>
+      <div>
+        <label>最小高度</label>
+        <input type="number" id="minHeight" placeholder="高度" value="300">
+      </div>
+	  <div>
+		<h3 id="selectedCount">已选择: 0 张</h3>
+	  </div>
+    </div>
+    <div class="button-group">
+        <button id="selectAll" class='btn-primary'>全部选择</button>
+        <button id="deselectAll" class='btn-primary'>全部不选</button>
+        <button id="fetchImages" class='btn-primary'>抓取图片</button>
+		<button id="batchRenameJfif" class='btn-primary' style="display: none;">批量更名jfif</button>
+    </div>
+  </div>
+
+  <div class="preview-section">
+    <div class="preview-grid" id="previewContainer">
+      <div class="empty-state">
+        点击"抓取图片"开始预览页面图片
+      </div>
+    </div>
+  </div>
+  
+  <div id="statusInfo"></div>
+  <div id="status" style="display: none;"></div>
+
+  <div class="footer-buttons">
+    <div class="button-group">
+      <button id="selectAllFoot" class='btn-primary' style="display: none;">全部选择</button>
+      <button id="downloadSelected" disabled class='btn-primary'>下载保存到标题目录</button>
+	  <button id="screenshotBtn" class='btn-primary'>一键长截图</button>
+      <button id="createDirMoveJfif" disabled style="display: none;">St 创建目录移动图片api</button>
+    </div>
+  </div>
+
+  <div id="linkSection" class="link-section" style="display: none;">
+    <a id="generatedLink" href="#" target="_blank"></a>
+  </div>
+
+  <script src="popup图片抓取.js"></script>
+  
+</div>
+</body>
+</html>

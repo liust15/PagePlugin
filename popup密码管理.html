@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密码管理器</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            width: 650px;
+            min-height: 550px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #334155;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+        
+        .form-section, .accounts-section, .import-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .form-section:hover, .accounts-section:hover {
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #475569;
+            font-size: 14px;
+        }
+        
+        .input-group {
+            position: relative;
+            display: flex;
+        }
+        
+        .input-group input {
+            flex-grow: 1;
+            padding-right: 40px;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.2s ease;
+            padding: 4px;
+            border-radius: 4px;
+        }
+        
+        .toggle-password:hover {
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #e2e8f0;
+            color: #64748b;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(59, 130, 246, 0.05);
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+        
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        
+        .section-title h2 {
+            color: #1e293b;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .accounts-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border-radius: 8px;
+        }
+        
+        .account-item {
+            padding: 18px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .account-item:hover {
+            background: rgba(59, 130, 246, 0.03);
+            transform: translateY(-1px);
+        }
+        
+        .account-info {
+            flex-grow: 1;
+        }
+        
+        .account-name {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #1e293b;
+            font-size: 15px;
+        }
+        
+        .account-details {
+            font-size: 13px;
+            color: #64748b;
+        }
+        
+        .password-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .password-mask {
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+        
+        .account-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            padding: 6px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .edit-btn {
+            color: #3b82f6;
+        }
+        
+        .edit-btn:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .delete-btn {
+            color: #ef4444;
+        }
+        
+        .delete-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+        
+        .show-password-btn {
+            color: #3b82f6;
+            font-size: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        
+        .show-password-btn:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+            font-size: 15px;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        .message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            text-align: center;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .error {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .warning {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .import-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 20px;
+        }
+        
+        .import-preview {
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 15px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        .preview-item {
+            padding: 10px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 12px;
+        }
+        
+        .preview-item:last-child {
+            border-bottom: none;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            margin-right: 10px;
+        }
+        
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-input-button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        
+        .file-input-button:hover {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .import-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .import-stats {
+            font-size: 14px;
+            margin: 10px 0;
+            padding: 12px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* 滚动条样式 */
+        .accounts-list::-webkit-scrollbar,
+        .import-preview::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .accounts-list::-webkit-scrollbar-track,
+        .import-preview::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+        
+        .accounts-list::-webkit-scrollbar-thumb,
+        .import-preview::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        
+        .accounts-list::-webkit-scrollbar-thumb:hover,
+        .import-preview::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        /* 图标样式 */
+        .icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+        }
+        
+        /* 添加一些微妙的动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-section, .accounts-section, .import-section {
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        .account-item {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        /* 导入部分特殊样式 */
+        #import-section {
+            border-left: 4px solid #f59e0b;
+        }
+        
+        #file-name {
+            font-size: 13px;
+            color: #64748b;
+            display: block;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>密码管理器</h1>
+
+        <div class="form-section">
+            <h2 id="form-title">添加新账号</h2>
+            <div id="message" class="message hidden"></div>
+            <form id="account-form">
+                <div class="form-group">
+                    <label for="account-name">网站/应用名称</label>
+                    <input type="text" id="account-name" required placeholder="例如: Google">
+                </div>
+                <div class="form-group">
+                    <label for="username">用户名/邮箱</label>
+                    <input type="text" id="username" required placeholder="例如: user@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <div class="input-group">
+                        <input type="password" id="password" required placeholder="输入密码">
+                        <button type="button" class="toggle-password" id="toggle-password">显示</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notes">备注 (可选)</label>
+                    <input type="text" id="notes" placeholder="添加备注信息">
+                </div>
+                <div class="btn-group">
+                    <button type="button" id="cancel-btn" class="btn btn-outline hidden">取消</button>
+                    <!-- <button type="submit" id="save-btn" class="btn btn-primary">保存</button> -->
+					<button type="submit" class="btn btn-primary">
+                        <!-- <span class="icon">💾</span> -->
+						<span id="save-btn">保存到本地</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="accounts-section">
+            <div class="section-title">
+                <h2>已保存的账号</h2>
+                <div class="btn-group">
+                    <button id="import-csv-btn" class="btn btn-warning">导入CSV</button>
+                    <button id="export-btn" class="btn btn-success">导出为CSV</button>
+                </div>
+            </div>
+
+            <div id="import-section" class="import-section">
+                <h3>导入CSV数据</h3>
+                <div class="file-input-wrapper">
+                    <!-- <div class="file-input-button">选择CSV文件</div> -->
+                    <input type="file" id="import-file" accept=".csv">
+                </div>
+                <span id="file-name">格式：同导出格式（含标题）<br>去重：网站/应用名称+用户名/邮箱</span>
+                
+                <div id="import-preview" class="import-preview hidden">
+                    <div class="preview-item">预览数据将显示在这里</div>
+                </div>
+                
+                <div id="import-stats" class="import-stats hidden">
+                    <div>总计: <span id="total-count">0</span> 条记录</div>
+                    <div>新增: <span id="new-count">0</span> 条记录</div>
+                    <div>重复: <span id="duplicate-count">0</span> 条记录</div>
+                </div>
+                
+                <div class="import-actions">
+                    <button id="confirm-import" class="btn btn-success hidden">确认导入</button>
+                    <button id="cancel-import" class="btn btn-outline hidden">取消</button>
+                </div>
+            </div>
+
+            <div id="accounts-list" class="accounts-list">
+                <div class="empty-state">
+                    <div class="empty-state-icon">🔒</div>
+                    <p>暂无保存的账号</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup密码管理.js"></script>
+	
+</body>
+</html>
